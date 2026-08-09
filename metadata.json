@@ -1,0 +1,6 @@
+{
+  "name": "Aether VPN",
+  "description": "Aether Android 0.7.0 — Advanced VPN client featuring Network Lock (Kill Switch), Daily Data Usage Dashboard with local Room DB storage, 30s idle watchdog, and Doze-safe protocol recovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
