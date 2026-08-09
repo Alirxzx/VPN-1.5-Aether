@@ -45,6 +45,20 @@ object AetherRuntimeState {
     private val _icmpResultsSummary = MutableStateFlow("ICMP Ping Test ready. Tap 'Run ICMP Ping' to measure live server latencies.")
     val icmpResultsSummary: StateFlow<String> = _icmpResultsSummary.asStateFlow()
 
+    private val _isCheckingLeaks = MutableStateFlow(false)
+    val isCheckingLeaks: StateFlow<Boolean> = _isCheckingLeaks.asStateFlow()
+
+    private val _leakCheckResult = MutableStateFlow(LeakCheckResult())
+    val leakCheckResult: StateFlow<LeakCheckResult> = _leakCheckResult.asStateFlow()
+
+    fun setIsCheckingLeaks(checking: Boolean) {
+        _isCheckingLeaks.value = checking
+    }
+
+    fun updateLeakCheckResult(result: LeakCheckResult) {
+        _leakCheckResult.value = result
+    }
+
     fun setIsPingingIcmp(pinging: Boolean) {
         _isPingingIcmp.value = pinging
         if (pinging) {
